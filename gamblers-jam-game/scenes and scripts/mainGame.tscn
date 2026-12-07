@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://dv1hukb1m3anr"]
 
-[ext_resource type="PackedScene" uid="uid://c4i5uvvky2o62" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
+[ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
+[ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 
 [node name="Node2D" type="Node2D" unique_id=2079501302]
 
-[node name="Player" parent="." unique_id=451232689 instance=ExtResource("1_k8qap")]
-position = Vector2(577, 305)
+[node name="Player" parent="." unique_id=182032898 instance=ExtResource("1_k8qap")]
+position = Vector2(489, 441)
+
+[node name="MousePlayer" parent="." unique_id=917829866 instance=ExtResource("2_p08k8")]
+position = Vector2(605, 443)

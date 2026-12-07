@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ben8f6sjltv4"]
+
+[ext_resource type="Script" uid="uid://chbe3uqsynikl" path="res://scenes and scripts/mousePlayer.gd" id="1_3d4qj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2f8pd"]
+radius = 9.0
+
+[node name="MousePlayer" type="CharacterBody2D" unique_id=917829866]
+collision_layer = 4
+script = ExtResource("1_3d4qj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2061996616]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.30540696, 0.60312366, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1403413609]
+shape = SubResource("CircleShape2D_2f8pd")

@@ -1,21 +1,20 @@
-[gd_scene format=3 uid="uid://c4i5uvvky2o62"]
+[gd_scene format=3 uid="uid://bxpponxtw3slq"]
 
-[ext_resource type="Script" uid="uid://ceqbdowwbmcej" path="res://scenes and scripts/character_body_2d.gd" id="1_vusxx"]
+[ext_resource type="Script" uid="uid://c87uh32dgo7q5" path="res://scenes and scripts/player.tscn.gd" id="1_vusxx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2f8pd"]
 radius = 9.0
 
-[node name="Player" type="Node2D" unique_id=451232689]
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=438735184]
+[node name="Player" type="CharacterBody2D" unique_id=182032898]
+collision_layer = 2
 script = ExtResource("1_vusxx")
 
-[node name="ColorRect" type="ColorRect" parent="CharacterBody2D" unique_id=1062608080]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2019759336]
 offset_left = -10.0
 offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=883399086]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=902699776]
 shape = SubResource("CircleShape2D_2f8pd")

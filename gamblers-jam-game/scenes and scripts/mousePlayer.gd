@@ -1,0 +1,17 @@
+extends CharacterBody2D
+
+
+const SPEED = 5000.0
+
+var playerSpeed = SPEED
+
+func _physics_process(delta: float) -> void:
+	var mousePos = get_global_mouse_position()
+	
+	if mousePos:
+		position.x = move_toward(position.x, mousePos.x, SPEED * delta * abs( cos(get_angle_to(mousePos)) ) )
+		position.y = move_toward(position.y, mousePos.y, SPEED * delta * abs( sin(get_angle_to(mousePos)) ) )
+		
+		
+
+	move_and_slide()
