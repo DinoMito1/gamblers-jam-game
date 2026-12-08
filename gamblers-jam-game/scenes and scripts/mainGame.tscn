@@ -3,6 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
+size = Vector2(40, 614)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p08k8"]
+size = Vector2(55, 627)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2oxl"]
+size = Vector2(1251, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33571"]
+size = Vector2(1232, 57)
+
 [node name="Node2D" type="Node2D" unique_id=2079501302]
 
 [node name="Player" parent="." unique_id=182032898 instance=ExtResource("1_k8qap")]
@@ -10,3 +22,33 @@ position = Vector2(489, 441)
 
 [node name="MousePlayer" parent="." unique_id=917829866 instance=ExtResource("2_p08k8")]
 position = Vector2(605, 443)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1208003937]
+
+[node name="leftWall" type="CollisionShape2D" parent="Borders" unique_id=771492546]
+position = Vector2(-2, 326)
+shape = SubResource("RectangleShape2D_2f8pd")
+
+[node name="leftLimit" type="Marker2D" parent="Borders/leftWall" unique_id=346322607]
+position = Vector2(20, 0)
+
+[node name="rightWall" type="CollisionShape2D" parent="Borders" unique_id=68779877]
+position = Vector2(1173.5, 328.5)
+shape = SubResource("RectangleShape2D_p08k8")
+
+[node name="rightLimit" type="Marker2D" parent="Borders/rightWall" unique_id=203332561]
+position = Vector2(-27.5, 0.5)
+
+[node name="topWall" type="CollisionShape2D" parent="Borders" unique_id=1892169382]
+position = Vector2(581.5, -7)
+shape = SubResource("RectangleShape2D_s2oxl")
+
+[node name="topLimit" type="Marker2D" parent="Borders/topWall" unique_id=2079591004]
+position = Vector2(3.5, 35)
+
+[node name="bottomWall" type="CollisionShape2D" parent="Borders" unique_id=1185740425]
+position = Vector2(591, 656.5)
+shape = SubResource("RectangleShape2D_33571")
+
+[node name="bottomLimit" type="Marker2D" parent="Borders/bottomWall" unique_id=1514479672]
+position = Vector2(-3.5, -28.5)
