@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gamblers jam game"
-run/main_scene="uid://dv1hukb1m3anr"
+run/main_scene="uid://cxacdeabqeguh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://sprites and stuff/icon.svg"
 

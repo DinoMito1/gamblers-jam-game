@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cxacdeabqeguh"]
+
+[ext_resource type="Script" uid="uid://bswalljceyw15" path="res://scenes and scripts/titleScreen.gd" id="1_qes1x"]
+[ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="2_o38hk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o3bpi"]
+texture = ExtResource("2_o38hk")
+
+[node name="inGameUI" type="Control" unique_id=1691411939]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background Art" type="MarginContainer" parent="." unique_id=1017546171]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="TextureRect" type="TextureRect" parent="Background Art" unique_id=1481968321]
+layout_mode = 2
+texture = ExtResource("2_o38hk")
+
+[node name="MainMenu" type="MarginContainer" parent="." unique_id=1444947726]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 1052.0
+offset_bottom = 548.0
+script = ExtResource("1_qes1x")
+
+[node name="Title_Options" type="HBoxContainer" parent="MainMenu" unique_id=1409103614]
+custom_maximum_size = Vector2(476, -1)
+layout_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="MainMenu/Title_Options" unique_id=1928855154]
+custom_minimum_size = Vector2(476, 0)
+layout_mode = 2
+
+[node name="Title_and_Logo" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=1270230151]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(476, -1)
+layout_mode = 2
+texture = ExtResource("2_o38hk")
+
+[node name="Start" type="Button" parent="MainMenu/Title_Options/Options" unique_id=113016596]
+custom_minimum_size = Vector2(0, 80)
+custom_maximum_size = Vector2(309.4, -1)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_o3bpi")
+
+[node name="Options" type="Button" parent="MainMenu/Title_Options/Options" unique_id=639216984]
+custom_minimum_size = Vector2(0, 80)
+custom_maximum_size = Vector2(309.4, -1)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_o3bpi")
+
+[node name="Ver_Credits" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=546110380]
+custom_minimum_size = Vector2(0, 20)
+custom_maximum_size = Vector2(238, -1)
+layout_mode = 2
+texture = ExtResource("2_o38hk")
+expand_mode = 1
+
+[connection signal="pressed" from="MainMenu/Title_Options/Options/Start" to="MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="MainMenu/Title_Options/Options/Options" to="MainMenu" method="_on_options_pressed"]
