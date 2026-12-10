@@ -55,4 +55,3 @@ shape = SubResource("RectangleShape2D_33571")
 position = Vector2(-3.5, -28.5)
 
 [node name="PauseMenu" parent="." unique_id=1594148988 instance=ExtResource("3_s2oxl")]
-visible = false

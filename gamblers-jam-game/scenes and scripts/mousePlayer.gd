@@ -7,7 +7,7 @@ var playerSpeed = SPEED
 
 func _physics_process(delta: float) -> void:
 	if Global.mousePlayerActive == true:
-		
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		var mousePos = get_global_mouse_position()
 		
 		if mousePos:
@@ -25,4 +25,5 @@ func _physics_process(delta: float) -> void:
 				
 		move_and_slide()
 	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		pass
