@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://gw6l8b1rgiyn" path="res://scenes and scripts/pauseMenuUI.gd" id="1_m6837"]
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_tqc3n"]
+[ext_resource type="Shader" uid="uid://0srbgy3f4qxe" path="res://scenes and scripts/pauseMenu.gdshader" id="2_kbbor"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6837"]
+shader = ExtResource("2_kbbor")
+shader_parameter/amount = 3.0000001425
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wihma"]
 
@@ -17,6 +22,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m6837")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=637036477]
+material = SubResource("ShaderMaterial_m6837")
+layout_mode = 0
+offset_left = -2446.0
+offset_top = -1460.0
+offset_right = 2832.0
+offset_bottom = 1445.0
 
 [node name="Open Screen" type="MarginContainer" parent="." unique_id=458048077]
 layout_mode = 0
