@@ -3,15 +3,23 @@
 [ext_resource type="Script" uid="uid://gw6l8b1rgiyn" path="res://scenes and scripts/pauseMenuUI.gd" id="1_m6837"]
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_tqc3n"]
 [ext_resource type="Shader" uid="uid://0srbgy3f4qxe" path="res://scenes and scripts/pauseMenu.gdshader" id="2_kbbor"]
+[ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="4_hx72y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m6837"]
 shader = ExtResource("2_kbbor")
 shader_parameter/amount = 3.0000001425
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xhttf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_urdxr"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wihma"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8wcj"]
-texture = ExtResource("1_tqc3n")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wr0dx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8fqwl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_epmr0"]
 
 [node name="PauseMenu" type="Control" unique_id=1594148988]
 visible = false
@@ -26,10 +34,10 @@ script = ExtResource("1_m6837")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=637036477]
 material = SubResource("ShaderMaterial_m6837")
 layout_mode = 0
-offset_left = -2446.0
-offset_top = -1460.0
-offset_right = 2832.0
-offset_bottom = 1445.0
+offset_left = -2439.0
+offset_top = -1363.0
+offset_right = 2839.0
+offset_bottom = 1542.0
 
 [node name="Open Screen" type="MarginContainer" parent="." unique_id=458048077]
 layout_mode = 0
@@ -53,7 +61,20 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 65)
 offset_transform_visual_only = false
 
+[node name="TextEdit" type="TextEdit" parent="Open Screen/Volume Type Label" unique_id=1910159181]
+custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(476, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_hx72y")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xhttf")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_urdxr")
+text = "Master Volume"
+editable = false
+wrap_mode = 1
+
 [node name="image_vol" type="TextureRect" parent="Open Screen/Volume Type Label" unique_id=1191703094]
+visible = false
 layout_mode = 2
 texture = ExtResource("1_tqc3n")
 
@@ -89,7 +110,15 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_visual_only = false
-theme_override_styles/normal = SubResource("StyleBoxTexture_l8wcj")
+theme_override_colors/font_color = Color(0.5254902, 0.5372549, 0.5647059, 1)
+theme_override_fonts/font = ExtResource("4_hx72y")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wr0dx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8fqwl")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_epmr0")
+text = "Return to Title Screen"
+autowrap_mode = 3
+autowrap_trim_flags = 192
 
 [connection signal="value_changed" from="Open Screen/Volume Bar" to="." method="_on_volume_bar_value_changed"]
 [connection signal="pressed" from="Open Screen/Back To Title" to="." method="_on_back_to_title_pressed"]

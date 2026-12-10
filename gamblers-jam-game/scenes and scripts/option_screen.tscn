@@ -2,14 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_4lelk"]
 [ext_resource type="Script" uid="uid://bv6qhsqn63jfj" path="res://scenes and scripts/optionsScreen.gd" id="2_wihma"]
+[ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_mqc7n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8tej"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wihma"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urdxr"]
 texture = ExtResource("1_4lelk")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_js0nr"]
-texture = ExtResource("1_4lelk")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ub22"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfpex"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vv0s6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7qlru"]
 
 [node name="optionScreen" type="Control" unique_id=2130125734]
 layout_mode = 3
@@ -50,7 +58,18 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 65)
 offset_transform_visual_only = false
 
+[node name="TextEdit" type="TextEdit" parent="Open Screen/Volume Type Label" unique_id=664529247]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mqc7n")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_m8tej")
+text = "Master Volume"
+editable = false
+wrap_mode = 1
+
 [node name="image_vol" type="TextureRect" parent="Open Screen/Volume Type Label" unique_id=1661050946]
+visible = false
 layout_mode = 2
 texture = ExtResource("1_4lelk")
 
@@ -88,31 +107,57 @@ offset_transform_visual_only = false
 theme_override_styles/normal = SubResource("StyleBoxTexture_urdxr")
 
 [node name="Credits" type="VBoxContainer" parent="Open Screen" unique_id=1887014331]
-custom_minimum_size = Vector2(275, 325)
-custom_maximum_size = Vector2(-1, 200)
+custom_minimum_size = Vector2(275, 400)
+custom_maximum_size = Vector2(-1, 275)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 10)
+offset_transform_position = Vector2(0, 50)
 offset_transform_visual_only = false
 
+[node name="TextEdit" type="TextEdit" parent="Open Screen/Credits" unique_id=2122947298]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_mqc7n")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_6ub22")
+text = "Credits:
+
+dino-mito - 
+
+Fyre63 - 
+
+*placeholder - 
+
+verazity - "
+editable = false
+wrap_mode = 1
+
 [node name="image_credits" type="TextureRect" parent="Open Screen/Credits" unique_id=884035069]
+visible = false
 custom_minimum_size = Vector2(275, 350)
 layout_mode = 2
 texture = ExtResource("1_4lelk")
 
-[node name="Button" type="Button" parent="Open Screen" unique_id=509017917]
-custom_minimum_size = Vector2(275, 125)
+[node name="Quit" type="Button" parent="Open Screen" unique_id=509017917]
+custom_minimum_size = Vector2(275, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 190)
+offset_transform_position = Vector2(0, 230)
 offset_transform_visual_only = false
-theme_override_styles/normal = SubResource("StyleBoxTexture_js0nr")
+theme_override_colors/font_color = Color(0.5254902, 0.5372549, 0.5647059, 1)
+theme_override_fonts/font = ExtResource("3_mqc7n")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qfpex")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vv0s6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7qlru")
+text = "Quit"
 
 [connection signal="value_changed" from="Open Screen/Volume Bar" to="Open Screen" method="_on_volume_bar_value_changed"]
 [connection signal="pressed" from="Open Screen/Back" to="Open Screen" method="_on_back_pressed"]
-[connection signal="pressed" from="Open Screen/Button" to="Open Screen" method="_on_button_pressed"]
+[connection signal="pressed" from="Open Screen/Quit" to="Open Screen" method="_on_button_pressed"]

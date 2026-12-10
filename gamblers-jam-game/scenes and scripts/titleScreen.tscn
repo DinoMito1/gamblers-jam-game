@@ -2,9 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_1f35h"]
 [ext_resource type="Script" uid="uid://bswalljceyw15" path="res://scenes and scripts/titleScreen.gd" id="2_epmr0"]
+[ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_epmr0"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o3bpi"]
-texture = ExtResource("1_1f35h")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hx72y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5p5he"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oq2bh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_urdxr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qajhh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_03guo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wr0dx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_epmr0"]
 
 [node name="inGameUI" type="Control" unique_id=1691411939]
 layout_mode = 3
@@ -39,7 +53,18 @@ layout_mode = 2
 custom_minimum_size = Vector2(476, 0)
 layout_mode = 2
 
+[node name="TextEdit" type="TextEdit" parent="MainMenu/Title_Options/Options" unique_id=2101935232]
+custom_minimum_size = Vector2(0, 150)
+custom_maximum_size = Vector2(476, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_epmr0")
+theme_override_font_sizes/font_size = 79
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_hx72y")
+text = "Title"
+editable = false
+
 [node name="Title_and_Logo" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=1270230151]
+visible = false
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(476, -1)
 layout_mode = 2
@@ -49,15 +74,38 @@ texture = ExtResource("1_1f35h")
 custom_minimum_size = Vector2(0, 80)
 custom_maximum_size = Vector2(309.4, -1)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_o3bpi")
+theme_override_colors/font_color = Color(0.54509807, 0.5568628, 0.6, 1)
+theme_override_fonts/font = ExtResource("3_epmr0")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5p5he")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_oq2bh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_urdxr")
+text = "Start"
 
 [node name="Options" type="Button" parent="MainMenu/Title_Options/Options" unique_id=639216984]
 custom_minimum_size = Vector2(0, 80)
 custom_maximum_size = Vector2(309.4, -1)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_o3bpi")
+theme_override_colors/font_color = Color(0.54509807, 0.5568628, 0.6, 1)
+theme_override_fonts/font = ExtResource("3_epmr0")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qajhh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_03guo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wr0dx")
+text = "Options"
+
+[node name="TextEdit2" type="TextEdit" parent="MainMenu/Title_Options/Options" unique_id=1831523308]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(238, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_epmr0")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_epmr0")
+text = "Ver."
+editable = false
 
 [node name="Ver_Credits" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=546110380]
+visible = false
 custom_minimum_size = Vector2(0, 20)
 custom_maximum_size = Vector2(238, -1)
 layout_mode = 2
