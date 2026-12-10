@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://el16l14m1151"
+path="res://.godot/imported/select.wav-844e96c178f4354135c497ab0647abf6.sample"
+
+[deps]
+
+source_file="res://audio/sound effects/select.wav"
+dest_files=["res://.godot/imported/select.wav-844e96c178f4354135c497ab0647abf6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

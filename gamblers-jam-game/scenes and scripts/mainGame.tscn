@@ -1,58 +1,163 @@
 [gd_scene format=3 uid="uid://dv1hukb1m3anr"]
 
-[ext_resource type="PackedScene" uid="uid://c4i5uvvky2o62" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
+[ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 [ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
-size = Vector2(40, 614)
+size = Vector2(40, 331.1807)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p08k8"]
-size = Vector2(55, 627)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2ga2"]
+size = Vector2(40, 457.0667)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s2oxl"]
-size = Vector2(1251, 70)
+size = Vector2(444.25, 61)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33571"]
-size = Vector2(1232, 57)
+size = Vector2(506, 57)
 
 [node name="Node2D" type="Node2D" unique_id=2079501302]
 
 [node name="Player" parent="." unique_id=182032898 instance=ExtResource("1_k8qap")]
-position = Vector2(489, 441)
+position = Vector2(286.32056, 555)
 
 [node name="MousePlayer" parent="." unique_id=917829866 instance=ExtResource("2_p08k8")]
-position = Vector2(605, 443)
+position = Vector2(534.32056, 562)
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1208003937]
+position = Vector2(1636.3206, 4)
 
-[node name="leftWall" type="CollisionShape2D" parent="Borders" unique_id=771492546]
-position = Vector2(-2, 326)
+[node name="lowerLeftWall" type="CollisionShape2D" parent="Borders" unique_id=771492546]
+position = Vector2(-1513.2349, 480.81702)
+rotation = -0.3839724
+scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_2f8pd")
 
-[node name="leftLimit" type="Marker2D" parent="Borders/leftWall" unique_id=346322607]
-position = Vector2(20, 0)
+[node name="upperLeftWall" type="CollisionShape2D" parent="Borders" unique_id=251933291]
+position = Vector2(-1503, 134.00003)
+rotation = 0.3839724
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_i2ga2")
 
-[node name="rightWall" type="CollisionShape2D" parent="Borders" unique_id=68779877]
-position = Vector2(1173.5, 328.5)
-shape = SubResource("RectangleShape2D_p08k8")
+[node name="lowerRightWall" type="CollisionShape2D" parent="Borders" unique_id=1615622356]
+position = Vector2(-967.3212, 474.97122)
+rotation = 0.3839724
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_2f8pd")
 
-[node name="rightLimit" type="Marker2D" parent="Borders/rightWall" unique_id=203332561]
-position = Vector2(-27.5, 0.5)
+[node name="upperRightWall" type="CollisionShape2D" parent="Borders" unique_id=336919374]
+position = Vector2(-970.33295, 156.55133)
+rotation = -0.3839724
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_i2ga2")
 
 [node name="topWall" type="CollisionShape2D" parent="Borders" unique_id=1892169382]
-position = Vector2(581.5, -7)
+position = Vector2(-1229, -17)
 shape = SubResource("RectangleShape2D_s2oxl")
 
 [node name="topLimit" type="Marker2D" parent="Borders/topWall" unique_id=2079591004]
 position = Vector2(3.5, 35)
 
 [node name="bottomWall" type="CollisionShape2D" parent="Borders" unique_id=1185740425]
-position = Vector2(591, 656.5)
+position = Vector2(-1231, 656)
 shape = SubResource("RectangleShape2D_33571")
 
 [node name="bottomLimit" type="Marker2D" parent="Borders/bottomWall" unique_id=1514479672]
 position = Vector2(-3.5, -28.5)
 
+[node name="TempBorderColor" type="ColorRect" parent="." unique_id=264054903]
+z_index = -1
+offset_left = -165.67944
+offset_top = -886.0
+offset_right = 929.32056
+offset_bottom = 19.0
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TempBorderColor4" type="ColorRect" parent="." unique_id=325849236]
+z_index = -1
+offset_left = -663.4204
+offset_top = 353.00613
+offset_right = 38.48285
+offset_bottom = 1645.0214
+rotation = -0.38397244
+scale = Vector2(0.999148, 1.0034509)
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TempBorderColor6" type="ColorRect" parent="." unique_id=1994883555]
+z_index = -1
+offset_left = 817.32056
+offset_top = 54.000015
+offset_right = 1472.7162
+offset_bottom = 1407.749
+rotation = 0.38397244
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TempBorderColor7" type="ColorRect" parent="." unique_id=1751076656]
+z_index = -1
+offset_left = 322.96866
+offset_top = -629.5894
+offset_right = 987.80225
+offset_bottom = 671.9638
+rotation = -0.38397244
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TempBorderColor5" type="ColorRect" parent="." unique_id=1643117798]
+z_index = -1
+offset_left = -164.22775
+offset_top = -881.2725
+offset_right = 515.1398
+offset_bottom = 460.8615
+rotation = 0.38397244
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TempBorderColor2" type="ColorRect" parent="." unique_id=2127655624]
+z_index = -1
+offset_left = -206.67944
+offset_top = 629.0
+offset_right = 874.32056
+offset_bottom = 1550.0
+color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
+metadata/_edit_use_anchors_ = true
+
 [node name="PauseMenu" parent="." unique_id=1594148988 instance=ExtResource("3_s2oxl")]
 visible = false
+
+[node name="stats and stuff here" type="RichTextLabel" parent="." unique_id=861151219]
+offset_left = 755.32056
+offset_top = 52.0
+offset_right = 1137.3206
+offset_bottom = 555.0
+theme_override_font_sizes/normal_font_size = 64
+text = "Put stats and inventory and stuff here pls
+
+"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="put crank here" type="ColorRect" parent="." unique_id=213507199]
+z_index = 1
+offset_left = 9.320557
+offset_top = 40.0
+offset_right = 132.32056
+offset_bottom = 157.0
+color = Color(0.45434827, 0.45426852, 0.48080266, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="put crank here" type="RichTextLabel" parent="put crank here" unique_id=635329727]
+z_index = 2
+layout_mode = 0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 128.0
+offset_bottom = 109.0
+theme_override_font_sizes/normal_font_size = 24
+text = "hi im a crank thing
+
+"
+scroll_active = false
+metadata/_edit_use_anchors_ = true

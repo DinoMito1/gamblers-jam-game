@@ -14,15 +14,30 @@ func _physics_process(delta: float) -> void:
 			position.x = move_toward(position.x, mousePos.x, SPEED * delta * abs( cos(get_angle_to(mousePos)) ) )
 			position.y = move_toward(position.y, mousePos.y, SPEED * delta * abs( sin(get_angle_to(mousePos)) ) )
 			
+			#stuff so mouse player doesnt go past borders
+			#top and bottom walls
+
 			if position.y > $"../Borders/bottomWall/bottomLimit".global_position.y:
 				position.y = $"../Borders/bottomWall"/bottomLimit.global_position.y
 			elif position.y < $"../Borders/topWall/topLimit".global_position.y:
 				position.y = $"../Borders/topWall/topLimit".global_position.y
-			if position.x > $"../Borders/rightWall/rightLimit".global_position.x:
-				position.x = $"../Borders/rightWall/rightLimit".global_position.x
-			elif position.x < $"../Borders/leftWall/leftLimit".global_position.x:
-				position.x = $"../Borders/leftWall/leftLimit".global_position.x
-				
+			
+			#left and right walls
+			
+			if position.x < 79:
+				position.x = 80
+			elif position.x > 711:
+				position.x = 710
+			#if position.y > 321.5:
+			if position.y > (2.48 * position.x) + 113:
+				position.y = (2.48 * position.x) + 113
+			elif position.y > (-2.48 * position.x) + 2108:
+				position.y = (-2.48 * position.x) + 2108
+			#else: # above middle point of map
+			if position.y < (-2.48 * position.x) + 400:
+				position.y = (-2.48 * position.x) + 400
+			elif position.y < (2.48 * position.x) - 1408:
+				position.y = (2.48 * position.x) - 1408
 		move_and_slide()
 	else:
 		pass
