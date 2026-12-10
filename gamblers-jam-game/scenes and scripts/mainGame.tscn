@@ -125,7 +125,6 @@ color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="PauseMenu" parent="." unique_id=1594148988 instance=ExtResource("3_s2oxl")]
-<<<<<<< HEAD
 visible = false
 
 [node name="stats and stuff here" type="RichTextLabel" parent="." unique_id=861151219]
@@ -162,5 +161,3 @@ text = "hi im a crank thing
 "
 scroll_active = false
 metadata/_edit_use_anchors_ = true
-=======
->>>>>>> c9d3091c29c894ec73f57d56e10a645a9972c9e8
