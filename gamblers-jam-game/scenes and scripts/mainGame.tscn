@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dv1hukb1m3anr"]
 
-[ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
+[ext_resource type="PackedScene" uid="uid://c4i5uvvky2o62" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
+[ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(40, 614)
@@ -52,3 +53,6 @@ shape = SubResource("RectangleShape2D_33571")
 
 [node name="bottomLimit" type="Marker2D" parent="Borders/bottomWall" unique_id=1514479672]
 position = Vector2(-3.5, -28.5)
+
+[node name="PauseMenu" parent="." unique_id=1594148988 instance=ExtResource("3_s2oxl")]
+visible = false

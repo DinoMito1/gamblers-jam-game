@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cgt63jgc8vbmn"]
+
+[ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_tqc3n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wihma"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urdxr"]
+texture = ExtResource("1_tqc3n")
+
+[node name="PauseMenu" type="Control" unique_id=1594148988]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Open Screen" type="MarginContainer" parent="." unique_id=458048077]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 24.0
+offset_right = 814.0
+offset_bottom = 624.0
+
+[node name="image_options" type="TextureRect" parent="Open Screen" unique_id=1389935175]
+custom_maximum_size = Vector2(-1, 450)
+layout_mode = 2
+texture = ExtResource("1_tqc3n")
+
+[node name="Volume Type Label" type="VBoxContainer" parent="Open Screen" unique_id=1644669857]
+custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(476, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 65)
+offset_transform_visual_only = false
+
+[node name="image_vol" type="TextureRect" parent="Open Screen/Volume Type Label" unique_id=1191703094]
+layout_mode = 2
+texture = ExtResource("1_tqc3n")
+
+[node name="Volume Bar" type="HSlider" parent="Open Screen" unique_id=1425445334]
+custom_minimum_size = Vector2(222.222, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-40, -114)
+offset_transform_scale = Vector2(1.25, 1.25)
+offset_transform_visual_only = false
+
+[node name="Volume Text" type="TextEdit" parent="Open Screen" unique_id=1572510296]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(135, -110)
+offset_transform_scale = Vector2(1.15, 1.15)
+offset_transform_visual_only = false
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wihma")
+
+[node name="Back" type="Button" parent="Open Screen" unique_id=955866966]
+custom_minimum_size = Vector2(65, 65)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-172.5, -230)
+offset_transform_visual_only = false
+theme_override_styles/normal = SubResource("StyleBoxTexture_urdxr")
+
+[node name="Credits" type="VBoxContainer" parent="Open Screen" unique_id=2046924597]
+custom_minimum_size = Vector2(275, 325)
+custom_maximum_size = Vector2(-1, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="image_credits" type="TextureRect" parent="Open Screen/Credits" unique_id=962658256]
+custom_minimum_size = Vector2(275, 350)
+layout_mode = 2
+texture = ExtResource("1_tqc3n")
+
+[connection signal="value_changed" from="Open Screen/Volume Bar" to="Open Screen" method="_on_volume_bar_value_changed"]
+[connection signal="pressed" from="Open Screen/Back" to="Open Screen" method="_on_back_pressed"]
