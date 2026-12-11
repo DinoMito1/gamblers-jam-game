@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dv1hukb1m3anr"]
 
-[ext_resource type="PackedScene" uid="uid://c4i5uvvky2o62" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
+[ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 [ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
+[ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="4_33571"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(40, 331.1807)
@@ -76,53 +77,58 @@ offset_bottom = 19.0
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="TempBorderColor4" type="ColorRect" parent="." unique_id=325849236]
+[node name="TempBorderColor4" type="ColorRect" parent="TempBorderColor" unique_id=325849236]
 z_index = -1
-offset_left = -663.4204
-offset_top = 353.00613
-offset_right = 38.48285
-offset_bottom = 1645.0214
+layout_mode = 0
+offset_left = -497.74097
+offset_top = 1239.0061
+offset_right = 204.1623
+offset_bottom = 2531.0215
 rotation = -0.38397244
 scale = Vector2(0.999148, 1.0034509)
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="TempBorderColor6" type="ColorRect" parent="." unique_id=1994883555]
+[node name="TempBorderColor6" type="ColorRect" parent="TempBorderColor" unique_id=1994883555]
 z_index = -1
-offset_left = 817.32056
-offset_top = 54.000015
-offset_right = 1472.7162
-offset_bottom = 1407.749
+layout_mode = 0
+offset_left = 983.0
+offset_top = 940.0
+offset_right = 1638.3956
+offset_bottom = 2293.749
 rotation = 0.38397244
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="TempBorderColor7" type="ColorRect" parent="." unique_id=1751076656]
+[node name="TempBorderColor7" type="ColorRect" parent="TempBorderColor" unique_id=1751076656]
 z_index = -1
-offset_left = 322.96866
-offset_top = -629.5894
-offset_right = 987.80225
-offset_bottom = 671.9638
+layout_mode = 0
+offset_left = 488.6481
+offset_top = 256.41058
+offset_right = 1153.4817
+offset_bottom = 1557.9639
 rotation = -0.38397244
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="TempBorderColor5" type="ColorRect" parent="." unique_id=1643117798]
+[node name="TempBorderColor5" type="ColorRect" parent="TempBorderColor" unique_id=1643117798]
 z_index = -1
-offset_left = -164.22775
-offset_top = -881.2725
-offset_right = 515.1398
-offset_bottom = 460.8615
+layout_mode = 0
+offset_left = 1.4516907
+offset_top = 4.727478
+offset_right = 680.8192
+offset_bottom = 1346.8616
 rotation = 0.38397244
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="TempBorderColor2" type="ColorRect" parent="." unique_id=2127655624]
+[node name="TempBorderColor2" type="ColorRect" parent="TempBorderColor" unique_id=2127655624]
 z_index = -1
-offset_left = -206.67944
-offset_top = 629.0
-offset_right = 874.32056
-offset_bottom = 1550.0
+layout_mode = 0
+offset_left = -41.0
+offset_top = 1515.0
+offset_right = 1040.0
+offset_bottom = 2436.0
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
@@ -159,4 +165,50 @@ text = "hi im a crank thing
 
 "
 scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=706249093]
+position = Vector2(354, 143)
+texture = ExtResource("4_33571")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Sprite2D" unique_id=300000593]
+offset_left = 90.0
+offset_top = -96.0
+offset_right = 194.0
+offset_bottom = -7.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+text = "hi im a boss
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=1998044062]
+z_index = -1
+offset_left = 72.0
+offset_top = -48.0
+offset_right = 112.0
+offset_bottom = -8.0
+rotation = 0.6906466
+scale = Vector2(0.45593244, 0.8837221)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=1287675243]
+z_index = -1
+offset_left = 88.0
+offset_top = -39.0
+offset_right = 128.0
+offset_bottom = 1.0
+rotation = 1.029687
+scale = Vector2(0.33781132, 1.1022223)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="Sprite2D" unique_id=932148550]
+z_index = -1
+offset_left = 69.0
+offset_top = -95.0
+offset_right = 109.0
+offset_bottom = -55.0
+rotation = -0.018916585
+scale = Vector2(2.9776514, 1.849826)
 metadata/_edit_use_anchors_ = true

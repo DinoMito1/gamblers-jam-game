@@ -34,8 +34,8 @@ func _physics_process(delta: float) -> void:
 			elif position.y > (-2.48 * position.x) + 2108:
 				position.y = (-2.48 * position.x) + 2108
 			#else: # above middle point of map
-			if position.y < (-2.48 * position.x) + 400:
-				position.y = (-2.48 * position.x) + 400
+			if position.y < (-2.48 * position.x) + 500:
+				position.y = (-2.48 * position.x) + 500
 			elif position.y < (2.48 * position.x) - 1408:
 				position.y = (2.48 * position.x) - 1408
 		move_and_slide()
