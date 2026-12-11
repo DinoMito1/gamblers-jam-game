@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var bossPhase : int = 0
+@onready var phaseTimer : float = 0
 @onready var mousePlayerActive : bool = false
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true

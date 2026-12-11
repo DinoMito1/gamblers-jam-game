@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_1f35h"]
 [ext_resource type="Script" uid="uid://bswalljceyw15" path="res://scenes and scripts/titleScreen.gd" id="2_epmr0"]
 [ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_epmr0"]
+[ext_resource type="AudioStream" uid="uid://el16l14m1151" path="res://audio/sound effects/select.wav" id="4_wr0dx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hx72y"]
 
@@ -111,6 +112,10 @@ custom_maximum_size = Vector2(238, -1)
 layout_mode = 2
 texture = ExtResource("1_1f35h")
 expand_mode = 1
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="MainMenu" unique_id=1891162697]
+position = Vector2(-100, -100)
+stream = ExtResource("4_wr0dx")
 
 [connection signal="pressed" from="MainMenu/Title_Options/Options/Start" to="MainMenu" method="_on_start_pressed"]
 [connection signal="pressed" from="MainMenu/Title_Options/Options/Options" to="MainMenu" method="_on_options_pressed"]
