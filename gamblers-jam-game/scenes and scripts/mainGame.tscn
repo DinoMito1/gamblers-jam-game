@@ -176,6 +176,7 @@ script = ExtResource("5_i2ga2")
 [node name="tempPhaseLabel" type="RichTextLabel" parent="theBoss" unique_id=300000593]
 anchors_preset = -1
 anchor_left = -0.125
+anchor_top = -0.1328125
 anchor_bottom = -0.1328125
 offset_left = 100.0
 offset_top = -89.0

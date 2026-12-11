@@ -5,8 +5,6 @@
 [ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_epmr0"]
 [ext_resource type="AudioStream" uid="uid://el16l14m1151" path="res://audio/sound effects/select.wav" id="4_wr0dx"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hx72y"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5p5he"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oq2bh"]
@@ -18,8 +16,6 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_03guo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wr0dx"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_epmr0"]
 
 [node name="inGameUI" type="Control" unique_id=1691411939]
 layout_mode = 3
@@ -54,15 +50,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(476, 0)
 layout_mode = 2
 
-[node name="TextEdit" type="TextEdit" parent="MainMenu/Title_Options/Options" unique_id=2101935232]
+[node name="TextEdit3" type="RichTextLabel" parent="MainMenu/Title_Options/Options" unique_id=1106695015]
 custom_minimum_size = Vector2(0, 150)
 custom_maximum_size = Vector2(476, -1)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_epmr0")
-theme_override_font_sizes/font_size = 79
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_hx72y")
+theme_override_fonts/normal_font = ExtResource("3_epmr0")
+theme_override_font_sizes/normal_font_size = 79
 text = "Title"
-editable = false
+scroll_active = false
 
 [node name="Title_and_Logo" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=1270230151]
 visible = false
@@ -95,15 +90,14 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_03guo")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_wr0dx")
 text = "Options"
 
-[node name="TextEdit2" type="TextEdit" parent="MainMenu/Title_Options/Options" unique_id=1831523308]
+[node name="TextEdit4" type="RichTextLabel" parent="MainMenu/Title_Options/Options" unique_id=1914308877]
+modulate = Color(0.8745098, 0.8745098, 0.8745098, 0.5058824)
 custom_minimum_size = Vector2(0, 40)
 custom_maximum_size = Vector2(238, -1)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_epmr0")
-theme_override_font_sizes/font_size = 13
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_epmr0")
+theme_override_fonts/normal_font = ExtResource("3_epmr0")
+theme_override_font_sizes/normal_font_size = 13
 text = "Ver."
-editable = false
 
 [node name="Ver_Credits" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=546110380]
 visible = false
