@@ -4,6 +4,7 @@ extends CharacterBody2D
 const SPEED = 5000.0
 
 var playerSpeed = SPEED
+var hurtTime = 0
 
 func _physics_process(delta: float) -> void:
 	if Global.mousePlayerActive == true:
@@ -11,8 +12,9 @@ func _physics_process(delta: float) -> void:
 		var mousePos = get_global_mouse_position()
 		
 		if mousePos:
-			position.x = move_toward(position.x, mousePos.x, SPEED * delta * abs( cos(get_angle_to(mousePos)) ) )
-			position.y = move_toward(position.y, mousePos.y, SPEED * delta * abs( sin(get_angle_to(mousePos)) ) )
+			if Global.mousePlayerHurt == false:
+				position.x = move_toward(position.x, mousePos.x, SPEED * delta * abs( cos(get_angle_to(mousePos)) ) )
+				position.y = move_toward(position.y, mousePos.y, SPEED * delta * abs( sin(get_angle_to(mousePos)) ) )
 			
 			#stuff so mouse player doesnt go past borders
 			#top and bottom walls
@@ -38,6 +40,18 @@ func _physics_process(delta: float) -> void:
 				position.y = (-2.48 * position.x) + 500
 			elif position.y < (2.48 * position.x) - 1408:
 				position.y = (2.48 * position.x) - 1408
+				
+		if Global.mousePlayerHurt:
+			if hurtTime < 0.05:
+				position.y += 70 * (.05 - hurtTime)
+			if hurtTime > 0.1:
+				Global.mousePlayerHurt = false
+				hurtTime= 0
+				
+			else:
+				hurtTime += delta
+			#print(hurtTime)
+				
 		move_and_slide()
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

@@ -3,9 +3,13 @@ extends Node2D
 @onready var bossPhase : int = 0
 @onready var phaseTimer : float = 0
 @onready var mousePlayerActive : bool = false
+@onready var playerHealth : int = 10
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true
 @onready var globalVolume : float = 0
+
+@onready var keyboardPlayerHurt : bool = false # theres probably a better way to do this but idk
+@onready var mousePlayerHurt : bool = false # i use these for knockback after taking damage
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,5 +23,7 @@ func _process(delta: float) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	
 		
 	

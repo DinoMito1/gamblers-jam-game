@@ -7,6 +7,7 @@ radius = 9.0
 
 [node name="MousePlayer" type="CharacterBody2D" unique_id=917829866]
 collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_3d4qj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2061996616]

@@ -16,7 +16,9 @@ func _process(delta: float) -> void:
 	$"../put crank here/put crank here".text = str(Global.bossPhase)
 	Global.phaseTimer -= delta
 	attackTimer -= delta
-	print(snappedf(Global.phaseTimer, 0.01))
+	#print(snappedf(Global.phaseTimer, 0.01))
+	
+	$"../healthBar/healthBarHealth".scale.x = Global.playerHealth / 10.0 #replace 10 with max player health pls
 	
 	if Global.phaseTimer <= 0:
 		Global.bossPhase += 1
@@ -32,5 +34,28 @@ func _process(delta: float) -> void:
 			call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
 
 func attack1_1():
-	print('do first attack')
+	spawn_fireball($mouthAttackLocation.global_position, 0, 4, 1)
+
+
+func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, damage=1):
+	var tempAttack = $"../fireball".duplicate()
+	tempAttack.position = startPos
+	$"..".add_child(tempAttack)
+	while tempAttack.position.y < 700:
+		await get_tree().create_timer(.01).timeout
+		#print(tempAttack.position)
+		tempAttack.position.y += moveSpeedy
+		if tempAttack.overlaps_body($"../Player") and Global.keyboardPlayerHurt==false: 
+			Global.playerHealth -= 1
+			Global.keyboardPlayerHurt = true
+			tempAttack.queue_free()
+			return
+		if tempAttack.overlaps_body($"../MousePlayer")and Global.mousePlayerHurt==false:
+			Global.playerHealth -= 1
+			Global.mousePlayerHurt = true
+			tempAttack.queue_free()
+			return
+	tempAttack.queue_free()
+	return
+	
 	
