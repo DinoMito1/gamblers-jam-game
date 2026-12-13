@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 [ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
 [ext_resource type="Texture2D" uid="uid://bbhchycqy1hfj" path="res://sprites and stuff/dragonBody.png" id="4_atvog"]
+[ext_resource type="Texture2D" uid="uid://b2tixy0xi30w" path="res://sprites and stuff/bg3.png" id="5_08t4x"]
 [ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="5_ae75j"]
 [ext_resource type="Script" uid="uid://2itkugjxk7cu" path="res://scenes and scripts/the_boss.gd" id="5_i2ga2"]
 [ext_resource type="Texture2D" uid="uid://xj5yorp31a5t" path="res://sprites and stuff/dragonWingL.png" id="6_4sikg"]
 [ext_resource type="AudioStream" uid="uid://b26fsmpddhjwp" path="res://audio/music/fulltrack1.ogg" id="6_6tt78"]
+[ext_resource type="Texture2D" uid="uid://d2kxb2yw7gfn8" path="res://sprites and stuff/bestCrank.png" id="6_tj4a1"]
 [ext_resource type="AudioStream" uid="uid://u77b2sywr7v4" path="res://audio/sound effects/hurt.wav" id="7_80mlf"]
 [ext_resource type="Texture2D" uid="uid://cvsyrosr4nxpb" path="res://sprites and stuff/dragonWingR.png" id="7_h8at1"]
 [ext_resource type="Texture2D" uid="uid://dh7hhkhq48j1h" path="res://sprites and stuff/dragonHead.png" id="8_jvbnt"]
@@ -587,9 +589,11 @@ radius = 12.0415945
 [node name="Node2D" type="Node2D" unique_id=2079501302]
 
 [node name="Player" parent="." unique_id=182032898 instance=ExtResource("1_k8qap")]
+z_index = 2
 position = Vector2(286.32056, 555)
 
 [node name="MousePlayer" parent="." unique_id=917829866 instance=ExtResource("2_p08k8")]
+z_index = 2
 position = Vector2(534.32056, 562)
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1208003937]
@@ -701,6 +705,11 @@ offset_bottom = 2436.0
 color = Color(0.02049424, 2.4245867e-06, 0.16392547, 1)
 metadata/_edit_use_anchors_ = true
 
+[node name="Sprite2D" type="Sprite2D" parent="TempBorderColor" unique_id=1698387256]
+position = Vector2(745.6795, 1212)
+scale = Vector2(1.0364584, 1.0364585)
+texture = ExtResource("5_08t4x")
+
 [node name="Health" type="RichTextLabel" parent="." unique_id=1546162914]
 z_index = 3
 anchors_preset = -1
@@ -734,30 +743,29 @@ offset_right = 295.0
 offset_bottom = 38.0
 color = Color(0.99999994, 0.18405142, 0.11856345, 1)
 
-[node name="put crank here" type="ColorRect" parent="." unique_id=213507199]
-z_index = 3
-offset_left = 9.320557
-offset_top = 40.0
-offset_right = 132.32056
-offset_bottom = 157.0
-color = Color(0.45434827, 0.45426852, 0.48080266, 1)
-metadata/_edit_use_anchors_ = true
+[node name="put crank here" type="Sprite2D" parent="." unique_id=1367233445]
+z_index = 1
+position = Vector2(85, 103)
+texture = ExtResource("6_tj4a1")
 
 [node name="put crank here" type="RichTextLabel" parent="put crank here" unique_id=635329727]
 z_index = 2
-layout_mode = 0
-offset_left = 11.0
-offset_top = 9.0
-offset_right = 128.0
-offset_bottom = 109.0
-theme_override_font_sizes/normal_font_size = 24
-text = "hi im a crank thing
+anchors_preset = -1
+anchor_right = 0.192
+offset_left = -55.0
+offset_top = -38.0
+offset_right = 62.0
+offset_bottom = 62.0
+theme_override_fonts/normal_font = ExtResource("5_ae75j")
+theme_override_font_sizes/normal_font_size = 48
+text = "hi
 
 "
 scroll_active = false
 metadata/_edit_use_anchors_ = true
 
 [node name="theBoss" type="Sprite2D" parent="." unique_id=706249093]
+z_index = 2
 texture_filter = 1
 position = Vector2(394.00003, 135.00002)
 scale = Vector2(1.3, 1.3)
@@ -823,11 +831,13 @@ shape = SubResource("CapsuleShape2D_jvbnt")
 libraries/ = SubResource("AnimationLibrary_6vxct")
 
 [node name="fireball" type="Area2D" parent="." unique_id=1879697679]
+z_index = 2
 position = Vector2(-550, -51)
 collision_layer = 9
 collision_mask = 6
 
 [node name="attackImage" type="Sprite2D" parent="fireball" unique_id=1911265373]
+z_index = 2
 texture_filter = 1
 position = Vector2(0, -1)
 texture = ExtResource("12_h8at1")
@@ -859,6 +869,7 @@ collision_layer = 9
 collision_mask = 6
 
 [node name="attackImage" type="Sprite2D" parent="steam" unique_id=614540548]
+z_index = 2
 texture_filter = 1
 position = Vector2(0, -1)
 scale = Vector2(2, 2)
@@ -875,6 +886,7 @@ collision_layer = 9
 collision_mask = 6
 
 [node name="attackImage" type="Sprite2D" parent="acid" unique_id=364084992]
+z_index = 2
 texture_filter = 1
 position = Vector2(0, -1)
 scale = Vector2(0.5, 0.5)
@@ -882,3 +894,96 @@ texture = ExtResource("20_nolei")
 
 [node name="hitbox" type="CollisionShape2D" parent="acid" unique_id=1088553750]
 shape = SubResource("CircleShape2D_tj4a1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1950096344]
+modulate = Color(0.4199001, 0.35600007, 0.28788444, 1)
+z_index = 1
+offset_left = 204.0
+offset_top = 19.0
+offset_right = 585.0
+offset_bottom = 629.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1545878000]
+modulate = Color(0.4199001, 0.35600007, 0.28788444, 1)
+z_index = 1
+offset_left = 204.0
+offset_top = 19.0
+offset_right = 585.0
+offset_bottom = 22.0
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect2" unique_id=1091239488]
+layout_mode = 0
+offset_left = -123.0
+offset_top = 305.0
+offset_right = 258.0
+offset_bottom = 634.3964
+rotation = -0.38397244
+
+[node name="ColorRect5" type="ColorRect" parent="ColorRect2" unique_id=198453028]
+layout_mode = 0
+offset_left = -123.0
+offset_top = 305.0
+offset_right = -120.0
+offset_bottom = 634.396
+rotation = -0.38397244
+color = Color(0.39232534, 0.39232537, 0.39232534, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="ColorRect2" unique_id=1030319274]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 142.0
+offset_right = 408.0
+offset_bottom = 471.39642
+rotation = -0.38397244
+
+[node name="ColorRect8" type="ColorRect" parent="ColorRect2" unique_id=1084619856]
+z_index = 1
+layout_mode = 0
+offset_left = 378.99997
+offset_right = 381.99997
+offset_bottom = 329.396
+rotation = -0.38397244
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="ColorRect2" unique_id=2143739669]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 160.0
+offset_right = 532.0
+offset_bottom = 489.39642
+rotation = 0.38397244
+
+[node name="ColorRect7" type="ColorRect" parent="ColorRect2" unique_id=1958544502]
+layout_mode = 0
+offset_left = 501.8176
+offset_top = 301.97638
+offset_right = 504.8176
+offset_bottom = 633.55493
+rotation = 0.38397244
+color = Color(0.39232534, 0.39232537, 0.39232534, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="ColorRect2" unique_id=1523739684]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 382.0
+offset_bottom = 328.39642
+rotation = 0.38397244
+
+[node name="ColorRect9" type="ColorRect" parent="ColorRect2" unique_id=72761019]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 328.396
+rotation = 0.38397244
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="ColorRect2" unique_id=1908913967]
+modulate = Color(0.4199001, 0.35600007, 0.28788444, 1)
+z_index = 1
+layout_mode = 0
+offset_top = 607.0
+offset_right = 380.99997
+offset_bottom = 610.0

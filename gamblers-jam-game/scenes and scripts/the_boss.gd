@@ -11,7 +11,7 @@ func _ready() -> void:
 	$"../musicPlayer".play()
 	
 	#Global.forceAttack = "attack6_3" #REMOVE THIS IS FOR DEBUG AND TESTING
-	Global.bossPhase = 6
+	Global.bossPhase = 0
 	
 	position.y = - 500
 	$AnimationPlayer.play("return")
