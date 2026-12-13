@@ -8,6 +8,8 @@ var hurtTime = 0
 
 func _physics_process(delta: float) -> void:
 	if Global.mousePlayerActive == true:
+		show()
+		collision_layer=3
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		var mousePos = get_global_mouse_position()
 		
@@ -55,4 +57,5 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		pass
+		hide()
+		collision_layer=16

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cxacdeabqeguh"]
 
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_1f35h"]
+[ext_resource type="Texture2D" uid="uid://lvwkvrqa0ik1" path="res://sprites and stuff/bg2.png" id="1_urdxr"]
 [ext_resource type="Script" uid="uid://bswalljceyw15" path="res://scenes and scripts/titleScreen.gd" id="2_epmr0"]
 [ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_epmr0"]
-[ext_resource type="AudioStream" uid="uid://el16l14m1151" path="res://audio/sound effects/select.wav" id="4_wr0dx"]
+[ext_resource type="AudioStream" uid="uid://cdoc7gx57uy3i" path="res://audio/music/main menu.ogg" id="5_urdxr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5p5he"]
 
@@ -32,18 +33,18 @@ offset_bottom = 648.0
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1481968321]
 layout_mode = 2
-texture = ExtResource("1_1f35h")
+texture = ExtResource("1_urdxr")
 
 [node name="MainMenu" type="MarginContainer" parent="." unique_id=1444947726]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 100.0
-offset_right = 1052.0
-offset_bottom = 548.0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 1016.0
+offset_bottom = 542.0
 script = ExtResource("2_epmr0")
 
 [node name="Title_Options" type="HBoxContainer" parent="MainMenu" unique_id=1409103614]
-custom_maximum_size = Vector2(476, -1)
+custom_maximum_size = Vector2(800, -1)
 layout_mode = 2
 
 [node name="Options" type="VBoxContainer" parent="MainMenu/Title_Options" unique_id=1928855154]
@@ -51,12 +52,14 @@ custom_minimum_size = Vector2(476, 0)
 layout_mode = 2
 
 [node name="TextEdit3" type="RichTextLabel" parent="MainMenu/Title_Options/Options" unique_id=1106695015]
-custom_minimum_size = Vector2(0, 150)
-custom_maximum_size = Vector2(476, -1)
+custom_minimum_size = Vector2(0, 300)
+custom_maximum_size = Vector2(800, 300)
 layout_mode = 2
+theme_override_constants/outline_size = 25
 theme_override_fonts/normal_font = ExtResource("3_epmr0")
 theme_override_font_sizes/normal_font_size = 79
-text = "Title"
+text = "FIGHT
+DRAGON"
 scroll_active = false
 
 [node name="Title_and_Logo" type="TextureRect" parent="MainMenu/Title_Options/Options" unique_id=1270230151]
@@ -111,7 +114,10 @@ expand_mode = 1
 
 [node name="AudioPlayer" type="AudioStreamPlayer2D" parent="MainMenu" unique_id=1891162697]
 position = Vector2(-100, -100)
-stream = ExtResource("4_wr0dx")
+scale = Vector2(1.0081168, 0.9945038)
+stream = ExtResource("5_urdxr")
+volume_db = 10.0
+autoplay = true
 
 [connection signal="pressed" from="MainMenu/Title_Options/Options/Start" to="MainMenu" method="_on_start_pressed"]
 [connection signal="pressed" from="MainMenu/Title_Options/Options/Options" to="MainMenu" method="_on_options_pressed"]

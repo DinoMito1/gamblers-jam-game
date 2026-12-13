@@ -35,4 +35,13 @@ func _on_volume_bar_value_changed(value: float) -> void:
 	
 
 func _on_back_to_title_pressed() -> void:
+	Global.titleScreenActive = true
+	Global.phaseTimer = 0
+	Global.bossPhase = 0
+	Global.windPushSpeed = 0
+	Global.playerHealth = 10
+	Global.mousePlayerHurt = false
+	Global.keyboardPlayerHurt = false
+	Global.mousePlayerActive = false
+	Global.keyboardPlayerActive = false
 	get_tree().change_scene_to_file("res://scenes and scripts/titleScreen.tscn")

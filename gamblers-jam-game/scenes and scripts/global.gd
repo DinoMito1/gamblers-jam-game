@@ -3,7 +3,7 @@ extends Node2D
 @onready var bossPhase : int = 0
 @onready var phaseTimer : float = 0
 @onready var mousePlayerActive : bool = false
-@onready var playerHealth : float = 10
+@onready var playerHealth : float = 20
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true
 @onready var globalVolume : float = 0.3 # volume is from 0 - 1
@@ -24,7 +24,6 @@ func _process(delta: float) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
 	
 		
 	
