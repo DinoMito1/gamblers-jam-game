@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 500.0
+const SPEED = 450.0
 
 var playerSpeed = SPEED
 var hurtTime = 0
@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 		
 		if Global.keyboardPlayerHurt == false:
 			if Input.is_action_pressed("shift"):
-				playerSpeed = SPEED * 0.4
+				playerSpeed = SPEED * 0.35
 			else:
 				playerSpeed = SPEED
 			

@@ -7,6 +7,7 @@ extends Node2D
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true
 @onready var globalVolume : float = 0.5
+@onready var forceAttack : String = ""
 
 @onready var keyboardPlayerHurt : bool = false # theres probably a better way to do this but idk
 @onready var mousePlayerHurt : bool = false # i use these for knockback after taking damage

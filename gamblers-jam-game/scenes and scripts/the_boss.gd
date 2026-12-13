@@ -15,9 +15,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	#print($"../musicPlayer".get_playback_position())
-	print(Global.globalVolume)
-	
 	$tempPhaseLabel.text = "hi! im on phase " + str(Global.bossPhase) + '!'
 	$"../put crank here/put crank here".text = str(Global.bossPhase)
 	Global.phaseTimer -= delta
@@ -34,12 +31,18 @@ func _process(delta: float) -> void:
 		else:
 			Global.phaseTimer = 40
 	if attackTimer <= 0:
+		if Global.forceAttack != "":
+			call(Global.forceAttack)
+			Global.forceAttack = ""
 		attackTimer = 3.15 - (Global.bossPhase * .15) #attack cooldown shrinks with each phase
 		if Global.bossPhase == 1:
+			Global.forceAttack = "attack1_1"
 			call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
 
 func attack1_1():
-	spawn_fireball($mouthAttackLocation.global_position, 0, 4, 1)
+	for i in range(90):
+		await get_tree().create_timer(.015).timeout
+		spawn_fireball($mouthAttackLocation.global_position, randf_range(-4,4), randf_range(2,5), 1)
 
 
 func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, damage=1):
@@ -50,6 +53,7 @@ func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx 
 		await get_tree().create_timer(.01).timeout
 		#print(tempAttack.position)
 		tempAttack.position.y += moveSpeedy
+		tempAttack.position.x += moveSpeedx
 		if Global.keyboardPlayerHurt==false:
 			if tempAttack.overlaps_body($"../Player"): 
 				Global.playerHealth -= 1
