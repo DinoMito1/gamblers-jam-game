@@ -45,7 +45,8 @@ func _physics_process(delta: float) -> void:
 				hurtTime= 0
 			else:
 				hurtTime += delta
-			
+		
+		velocity.y += Global.windPushSpeed
 		
 		move_and_slide()
 	else:

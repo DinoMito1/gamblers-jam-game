@@ -19,7 +19,13 @@ func _process(delta: float) -> void:
 	$"../put crank here/put crank here".text = str(Global.bossPhase)
 	Global.phaseTimer -= delta
 	attackTimer -= delta
-	#print(snappedf(Global.phaseTimer, 0.01))
+	
+	if Global.keyboardPlayerHurt==false:
+		if $Area2D.overlaps_body($"../Player") or $Area2D.overlaps_body($"../MousePlayer"): 
+			Global.playerHealth -= 1
+			Global.keyboardPlayerHurt = true
+			$"../damageSoundPlayer".play()
+	
 	if $"../healthBar/healthBarHealth".scale.x != Global.playerHealth / 10.0: #replace 10 with max player health pls
 		get_tree().create_tween().tween_property($"../healthBar/healthBarHealth", "scale:x", Global.playerHealth/10.0,.2)
 	if Global.phaseTimer <= 0:
@@ -30,19 +36,17 @@ func _process(delta: float) -> void:
 			Global.phaseTimer = 60
 		else:
 			Global.phaseTimer = 40
+
+	#BOSS ATTACK STUFF
 	if attackTimer <= 0:
+		attackTimer = 3.15 - (Global.bossPhase * .15) #attack cooldown shrinks with each phase
+		
 		if Global.forceAttack != "":
 			call(Global.forceAttack)
-			Global.forceAttack = ""
-		attackTimer = 3.15 - (Global.bossPhase * .15) #attack cooldown shrinks with each phase
-		if Global.bossPhase == 1:
-			Global.forceAttack = "attack1_1"
+		
+		elif Global.bossPhase == 1:
+			Global.forceAttack = "attack1_1" # covers first 10 seconds
 			call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
-
-func attack1_1():
-	for i in range(90):
-		await get_tree().create_timer(.015).timeout
-		spawn_fireball($mouthAttackLocation.global_position, randf_range(-4,4), randf_range(2,5), 1)
 
 
 func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, damage=1):
@@ -70,4 +74,19 @@ func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx 
 	tempAttack.queue_free()
 	return
 	
+func windPush(windSpeed = 400, time=4):
+	Global.windPushSpeed = windSpeed
+	await get_tree().create_timer(time).timeout
+	Global.windPushSpeed = 0
+	#Global.forceAttack = "attack1_2"
 	
+func attack1_1():
+	attackTimer = 10
+	for i in range(350):
+		await get_tree().create_timer(.02).timeout
+		spawn_fireball($mouthAttackLocation.global_position, randf_range(-4,4), randf_range(2,5), 1)
+	Global.forceAttack = "attack1_2"
+	
+func attack1_2():
+	attackTimer = 5
+	windPush(500, 4)

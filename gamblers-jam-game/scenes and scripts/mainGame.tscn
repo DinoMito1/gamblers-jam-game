@@ -20,6 +20,10 @@ size = Vector2(444.25, 61)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33571"]
 size = Vector2(506, 57)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bgcf5"]
+radius = 56.0
+height = 144.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_bgcf5"]
 radius = 7.0
 
@@ -243,6 +247,13 @@ metadata/_edit_use_anchors_ = true
 
 [node name="mouthAttackLocation" type="Marker2D" parent="theBoss" unique_id=944331994]
 position = Vector2(2, 60)
+
+[node name="Area2D" type="Area2D" parent="theBoss" unique_id=502522630]
+collision_layer = 9
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="theBoss/Area2D" unique_id=582714337]
+shape = SubResource("CapsuleShape2D_bgcf5")
 
 [node name="fireball" type="Area2D" parent="." unique_id=1879697679]
 position = Vector2(-550, -51)
