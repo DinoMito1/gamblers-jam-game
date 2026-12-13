@@ -3,10 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://bxpponxtw3slq" path="res://scenes and scripts/player.tscn" id="1_k8qap"]
 [ext_resource type="PackedScene" uid="uid://ben8f6sjltv4" path="res://scenes and scripts/playerMouse.tscn" id="2_p08k8"]
 [ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
-[ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="4_33571"]
+[ext_resource type="Texture2D" uid="uid://bbhchycqy1hfj" path="res://sprites and stuff/dragonBody.png" id="4_atvog"]
 [ext_resource type="Script" uid="uid://2itkugjxk7cu" path="res://scenes and scripts/the_boss.gd" id="5_i2ga2"]
+[ext_resource type="Texture2D" uid="uid://xj5yorp31a5t" path="res://sprites and stuff/dragonWingL.png" id="6_4sikg"]
 [ext_resource type="AudioStream" uid="uid://b26fsmpddhjwp" path="res://audio/music/fulltrack1.ogg" id="6_6tt78"]
 [ext_resource type="AudioStream" uid="uid://u77b2sywr7v4" path="res://audio/sound effects/hurt.wav" id="7_80mlf"]
+[ext_resource type="Texture2D" uid="uid://cvsyrosr4nxpb" path="res://sprites and stuff/dragonWingR.png" id="7_h8at1"]
+[ext_resource type="Texture2D" uid="uid://dh7hhkhq48j1h" path="res://sprites and stuff/dragonHead.png" id="8_jvbnt"]
+[ext_resource type="Texture2D" uid="uid://dih70cdkjjrrt" path="res://sprites and stuff/dragonTail3.png" id="9_exrhc"]
+[ext_resource type="Texture2D" uid="uid://e8egud7y1cia" path="res://sprites and stuff/dragonTail2.png" id="10_6vxct"]
+[ext_resource type="Texture2D" uid="uid://byimal5tp54hc" path="res://sprites and stuff/dragonTail1.png" id="11_ae75j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(40, 350.3877)
@@ -21,8 +27,8 @@ size = Vector2(444.25, 61)
 size = Vector2(506, 57)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bgcf5"]
-radius = 56.0
-height = 144.0
+radius = 21.538452
+height = 66.15384
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bgcf5"]
 radius = 7.0
@@ -191,19 +197,22 @@ scroll_active = false
 metadata/_edit_use_anchors_ = true
 
 [node name="theBoss" type="Sprite2D" parent="." unique_id=706249093]
-position = Vector2(383, 142)
-texture = ExtResource("4_33571")
+texture_filter = 1
+position = Vector2(394.00003, 135.00002)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_atvog")
 script = ExtResource("5_i2ga2")
 
 [node name="tempPhaseLabel" type="RichTextLabel" parent="theBoss" unique_id=300000593]
+visible = false
 anchors_preset = -1
 anchor_left = -0.125
 anchor_top = -0.1328125
 anchor_bottom = -0.1328125
-offset_left = 107.51849
-offset_top = -89.27226
-offset_right = 211.5185
-offset_bottom = -0.27226257
+offset_left = 60.518486
+offset_top = -64.127
+offset_right = 164.5185
+offset_bottom = 24.873001
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 24
@@ -211,48 +220,76 @@ text = "hi! im on phase 0!"
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="theBoss" unique_id=1998044062]
+visible = false
 z_index = -1
-offset_left = 79.51849
-offset_top = -48.272266
-offset_right = 119.51849
-offset_bottom = -8.272266
+offset_left = 32.51848
+offset_top = -23.126999
+offset_right = 72.51848
+offset_bottom = 16.873005
 rotation = 0.6906466
 scale = Vector2(0.45593244, 0.8837221)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="theBoss" unique_id=1287675243]
+visible = false
 z_index = -1
-offset_left = 95.51849
-offset_top = -39.272266
-offset_right = 135.5185
-offset_bottom = 0.7277336
+offset_left = 48.518482
+offset_top = -14.126999
+offset_right = 88.51848
+offset_bottom = 25.873005
 rotation = 1.029687
 scale = Vector2(0.33781132, 1.1022223)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect3" type="ColorRect" parent="theBoss" unique_id=932148550]
+visible = false
 z_index = -1
 anchors_preset = -1
 anchor_left = -0.0049717426
 anchor_top = -0.09374881
 anchor_right = 0.04015541
 anchor_bottom = -0.029683888
-offset_left = 76.51849
-offset_top = -95.27226
-offset_right = 116.51849
-offset_bottom = -55.272263
+offset_left = 29.518478
+offset_top = -70.12699
+offset_right = 69.51848
+offset_bottom = -30.126991
 rotation = -0.018916585
 scale = Vector2(2.9776514, 1.849826)
 metadata/_edit_use_anchors_ = true
 
 [node name="mouthAttackLocation" type="Marker2D" parent="theBoss" unique_id=944331994]
-position = Vector2(2, 60)
+position = Vector2(-2.8371811e-05, 76.923065)
+
+[node name="wingL" type="Sprite2D" parent="theBoss" unique_id=802083853]
+texture_filter = 1
+texture = ExtResource("6_4sikg")
+
+[node name="wingL2" type="Sprite2D" parent="theBoss" unique_id=1846222211]
+texture_filter = 1
+texture = ExtResource("7_h8at1")
+
+[node name="head" type="Sprite2D" parent="theBoss" unique_id=745222024]
+texture_filter = 1
+texture = ExtResource("8_jvbnt")
+
+[node name="tail3" type="Sprite2D" parent="theBoss" unique_id=821041930]
+texture_filter = 1
+texture = ExtResource("9_exrhc")
+
+[node name="tail2" type="Sprite2D" parent="theBoss" unique_id=1914565923]
+texture_filter = 1
+texture = ExtResource("10_6vxct")
+
+[node name="tail1" type="Sprite2D" parent="theBoss" unique_id=1932500802]
+texture_filter = 1
+texture = ExtResource("11_ae75j")
 
 [node name="Area2D" type="Area2D" parent="theBoss" unique_id=502522630]
 collision_layer = 9
 collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="theBoss/Area2D" unique_id=582714337]
+position = Vector2(-1.41859055e-05, 1.5384521)
 shape = SubResource("CapsuleShape2D_bgcf5")
 
 [node name="fireball" type="Area2D" parent="." unique_id=1879697679]

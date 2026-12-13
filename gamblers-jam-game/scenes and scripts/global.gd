@@ -3,10 +3,10 @@ extends Node2D
 @onready var bossPhase : int = 0
 @onready var phaseTimer : float = 0
 @onready var mousePlayerActive : bool = false
-@onready var playerHealth : int = 10
+@onready var playerHealth : float = 10
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true
-@onready var globalVolume : float = 0.5
+@onready var globalVolume : float = 0.3 # volume is from 0 - 1
 @onready var forceAttack : String = ""
 @onready var windPushSpeed : int = 0
 

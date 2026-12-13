@@ -22,9 +22,10 @@ func _process(delta: float) -> void:
 	
 	if Global.keyboardPlayerHurt==false:
 		if $Area2D.overlaps_body($"../Player") or $Area2D.overlaps_body($"../MousePlayer"): 
-			Global.playerHealth -= 1
+			Global.playerHealth -= 0.5
 			Global.keyboardPlayerHurt = true
 			$"../damageSoundPlayer".play()
+		
 	
 	if $"../healthBar/healthBarHealth".scale.x != Global.playerHealth / 10.0: #replace 10 with max player health pls
 		get_tree().create_tween().tween_property($"../healthBar/healthBarHealth", "scale:x", Global.playerHealth/10.0,.2)
@@ -46,7 +47,7 @@ func _process(delta: float) -> void:
 		
 		elif Global.bossPhase == 1:
 			Global.forceAttack = "attack1_1" # covers first 10 seconds
-			call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
+			#call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
 
 
 func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, damage=1):
@@ -74,19 +75,19 @@ func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx 
 	tempAttack.queue_free()
 	return
 	
-func windPush(windSpeed = 400, time=4):
-	Global.windPushSpeed = windSpeed
+func windPush(windSpeed = 400, time=6):
+	get_tree().create_tween().tween_property(Global, "windPushSpeed", windSpeed, time/4)
 	await get_tree().create_timer(time).timeout
-	Global.windPushSpeed = 0
+	get_tree().create_tween().tween_property(Global, "windPushSpeed", 0, time/4)
 	#Global.forceAttack = "attack1_2"
 	
 func attack1_1():
-	attackTimer = 10
+	attackTimer = 12
 	for i in range(350):
 		await get_tree().create_timer(.02).timeout
 		spawn_fireball($mouthAttackLocation.global_position, randf_range(-4,4), randf_range(2,5), 1)
 	Global.forceAttack = "attack1_2"
 	
 func attack1_2():
-	attackTimer = 5
-	windPush(500, 4)
+	attackTimer = 8
+	windPush(400, 4)
