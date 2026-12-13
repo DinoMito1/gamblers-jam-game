@@ -6,8 +6,7 @@ var paused = false
 
 func _ready() -> void:
 	$"Open Screen/Volume Bar".value = Global.globalVolume
-	var vol_slider = (Global.globalVolume + 80) / 80 * 100
-	vol_text.text = str(roundi(vol_slider)) + "%"
+	vol_text.text = str(roundi(Global.globalVolume*100)) + "%"
 
 func _process(delta):
 	if Input.is_action_just_pressed("pause"):
@@ -19,10 +18,12 @@ func pauseMenu():
 			Global.mousePlayerActive = true
 			pause_menu.hide()
 			Engine.time_scale = 1
+			$"../musicPlayer".stream_paused = false
 		else:
 			Global.mousePlayerActive = false
 			pause_menu.show()
 			Engine.time_scale = 0
+			$"../musicPlayer".stream_paused = true
 	
 		paused = !paused
 
@@ -30,8 +31,7 @@ func _on_volume_bar_value_changed(value: float) -> void:
 	var bus := AudioServer.get_bus_index("Master")
 	Global.globalVolume = value
 	AudioServer.set_bus_volume_db(bus, linear_to_db(Global.globalVolume))
-	var vol_slider = (Global.globalVolume + 80) / 80 * 100
-	vol_text.text = str(roundi(vol_slider)) + "%"
+	vol_text.text = str(roundi(Global.globalVolume*100)) + "%"
 	
 
 func _on_back_to_title_pressed() -> void:

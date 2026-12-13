@@ -7,19 +7,24 @@ func _ready() -> void:
 	Global.phaseTimer = 0
 	Global.bossPhase = 0
 	
+	$"../musicPlayer".play()
+	
+	
 	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#print($"../musicPlayer".get_playback_position())
+	print(Global.globalVolume)
+	
 	$tempPhaseLabel.text = "hi! im on phase " + str(Global.bossPhase) + '!'
 	$"../put crank here/put crank here".text = str(Global.bossPhase)
 	Global.phaseTimer -= delta
 	attackTimer -= delta
 	#print(snappedf(Global.phaseTimer, 0.01))
-	
-	$"../healthBar/healthBarHealth".scale.x = Global.playerHealth / 10.0 #replace 10 with max player health pls
-	
+	if $"../healthBar/healthBarHealth".scale.x != Global.playerHealth / 10.0: #replace 10 with max player health pls
+		get_tree().create_tween().tween_property($"../healthBar/healthBarHealth", "scale:x", Global.playerHealth/10.0,.2)
 	if Global.phaseTimer <= 0:
 		Global.bossPhase += 1
 		if Global.bossPhase == 1:  # i feel like these times might still be too long for each phase but idk we'll see
@@ -45,16 +50,19 @@ func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx 
 		await get_tree().create_timer(.01).timeout
 		#print(tempAttack.position)
 		tempAttack.position.y += moveSpeedy
-		if tempAttack.overlaps_body($"../Player") and Global.keyboardPlayerHurt==false: 
-			Global.playerHealth -= 1
-			Global.keyboardPlayerHurt = true
-			tempAttack.queue_free()
-			return
-		if tempAttack.overlaps_body($"../MousePlayer")and Global.mousePlayerHurt==false:
-			Global.playerHealth -= 1
-			Global.mousePlayerHurt = true
-			tempAttack.queue_free()
-			return
+		if Global.keyboardPlayerHurt==false:
+			if tempAttack.overlaps_body($"../Player"): 
+				Global.playerHealth -= 1
+				Global.keyboardPlayerHurt = true
+				$"../damageSoundPlayer".play()
+				tempAttack.queue_free()
+				return
+			elif tempAttack.overlaps_body($"../MousePlayer"):
+				Global.playerHealth -= 1
+				Global.mousePlayerHurt = true
+				$"../damageSoundPlayer".play()
+				tempAttack.queue_free()
+				return
 	tempAttack.queue_free()
 	return
 	

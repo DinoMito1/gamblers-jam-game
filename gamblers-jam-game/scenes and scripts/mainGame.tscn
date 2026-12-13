@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cgt63jgc8vbmn" path="res://scenes and scripts/pauseMenu.tscn" id="3_s2oxl"]
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="4_33571"]
 [ext_resource type="Script" uid="uid://2itkugjxk7cu" path="res://scenes and scripts/the_boss.gd" id="5_i2ga2"]
+[ext_resource type="AudioStream" uid="uid://b26fsmpddhjwp" path="res://audio/music/fulltrack1.ogg" id="6_6tt78"]
+[ext_resource type="AudioStream" uid="uid://u77b2sywr7v4" path="res://audio/sound effects/hurt.wav" id="7_80mlf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(40, 350.3877)
@@ -73,7 +75,7 @@ position = Vector2(-3.5, -28.5)
 [node name="PauseMenu" parent="." unique_id=1594148988 instance=ExtResource("3_s2oxl")]
 
 [node name="TempBorderColor" type="ColorRect" parent="." unique_id=264054903]
-z_index = -1
+z_index = 2
 offset_left = -165.67944
 offset_top = -886.0
 offset_right = 929.32056
@@ -259,3 +261,9 @@ color = Color(0.89411765, 0.14901961, 0, 1)
 
 [node name="hitbox" type="CollisionShape2D" parent="fireball" unique_id=118033174]
 shape = SubResource("CircleShape2D_bgcf5")
+
+[node name="musicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2078404177]
+stream = ExtResource("6_6tt78")
+
+[node name="damageSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1712539952]
+stream = ExtResource("7_80mlf")

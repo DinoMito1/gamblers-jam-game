@@ -6,7 +6,7 @@ extends Node2D
 @onready var playerHealth : int = 10
 @onready var keyboardPlayerActive : bool = false
 @onready var titleScreenActive : bool = true
-@onready var globalVolume : float = 0
+@onready var globalVolume : float = 0.5
 
 @onready var keyboardPlayerHurt : bool = false # theres probably a better way to do this but idk
 @onready var mousePlayerHurt : bool = false # i use these for knockback after taking damage
@@ -14,8 +14,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var bus := AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_volume_db(bus, linear_to_db(0))
-	globalVolume = db_to_linear(AudioServer.get_bus_volume_db(bus))
+	AudioServer.set_bus_volume_db(bus, linear_to_db(globalVolume))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

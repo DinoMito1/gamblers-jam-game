@@ -37,10 +37,10 @@ func _physics_process(delta: float) -> void:
 				velocity.y = 0
 		
 		if Global.keyboardPlayerHurt:
-			if hurtTime < 0.15:
-				velocity.y = (7000 * (.15-hurtTime) )
+			if hurtTime < 0.1:
+				velocity.y = (7000 * (.1-hurtTime) )
 				
-			if hurtTime > 0.25:
+			if hurtTime > 0.15:
 				Global.keyboardPlayerHurt = false
 				hurtTime= 0
 			else:

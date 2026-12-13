@@ -88,8 +88,9 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-40, -114)
 offset_transform_scale = Vector2(1.25, 1.25)
 offset_transform_visual_only = false
-min_value = -80.0
-max_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.5
 
 [node name="Volume Text" type="TextEdit" parent="Open Screen" unique_id=1572510296]
 custom_minimum_size = Vector2(50, 35)

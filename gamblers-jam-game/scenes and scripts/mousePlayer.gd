@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 5000.0
+const SPEED = 4000.0
 
 var playerSpeed = SPEED
 var hurtTime = 0
@@ -42,8 +42,8 @@ func _physics_process(delta: float) -> void:
 				position.y = (2.48 * position.x) - 1408
 				
 		if Global.mousePlayerHurt:
-			if hurtTime < 0.05:
-				position.y += 70 * (.05 - hurtTime)
+			if hurtTime < 0.1:
+				velocity.y += 700 * (.1 - hurtTime)
 			if hurtTime > 0.1:
 				Global.mousePlayerHurt = false
 				hurtTime= 0
