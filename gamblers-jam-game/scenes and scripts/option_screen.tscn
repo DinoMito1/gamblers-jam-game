@@ -3,13 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://mc4eson1rh2p" path="res://sprites and stuff/icon.svg" id="1_4lelk"]
 [ext_resource type="Script" uid="uid://bv6qhsqn63jfj" path="res://scenes and scripts/optionsScreen.gd" id="2_wihma"]
 [ext_resource type="FontFile" uid="uid://bfsr1vmcnsobl" path="res://sprites and stuff/Righteous.ttf" id="3_mqc7n"]
+[ext_resource type="Texture2D" uid="uid://oy1faro6vxi" path="res://sprites and stuff/12 Border 03.png" id="3_rl6g1"]
+[ext_resource type="Texture2D" uid="uid://bmtnj7ene4fa4" path="res://sprites and stuff/Basic_Menu_Icons.png" id="5_q1xgp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8tej"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wihma"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urdxr"]
-texture = ExtResource("1_4lelk")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_48u4x"]
+texture = ExtResource("5_q1xgp")
+region_rect = Rect2(97, 2, 29, 28)
+modulate_color = Color(0.7058824, 0.5254902, 0.18039216, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rl6g1"]
+load_path = "res://.godot/imported/Basic_Menu_Icons.png-8f6fa5c2183f7c1e05579e269e1006af.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q1xgp"]
+texture = SubResource("CompressedTexture2D_rl6g1")
+region_rect = Rect2(97, 2, 29, 28)
+modulate_color = Color(0.9399957, 0.7396644, 0.38680434, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6ub22"]
 
@@ -44,9 +56,16 @@ offset_right = 816.0
 offset_bottom = 624.0
 script = ExtResource("2_wihma")
 
-[node name="image_options" type="TextureRect" parent="Open Screen" unique_id=2060206599]
+[node name="NinePatchRect" type="NinePatchRect" parent="Open Screen" unique_id=1357053779]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("1_4lelk")
+texture = ExtResource("3_rl6g1")
+region_rect = Rect2(0, 192, 64, 64)
+
+[node name="image_options" type="TextureRect" parent="Open Screen" unique_id=2060206599]
+visible = false
+layout_mode = 2
+texture = ExtResource("3_rl6g1")
 
 [node name="Volume Type Label" type="VBoxContainer" parent="Open Screen" unique_id=179468311]
 custom_minimum_size = Vector2(250, 100)
@@ -61,6 +80,9 @@ offset_transform_visual_only = false
 [node name="TextEdit" type="TextEdit" parent="Open Screen/Volume Type Label" unique_id=664529247]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(30, 0)
+offset_transform_visual_only = false
 theme_override_fonts/font = ExtResource("3_mqc7n")
 theme_override_font_sizes/font_size = 23
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_m8tej")
@@ -105,7 +127,9 @@ size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(-172.5, -230)
 offset_transform_visual_only = false
-theme_override_styles/normal = SubResource("StyleBoxTexture_urdxr")
+theme_override_styles/normal = SubResource("StyleBoxTexture_48u4x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_48u4x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q1xgp")
 
 [node name="Credits" type="VBoxContainer" parent="Open Screen" unique_id=1887014331]
 custom_minimum_size = Vector2(275, 400)
@@ -119,21 +143,20 @@ offset_transform_position = Vector2(0, 50)
 offset_transform_visual_only = false
 
 [node name="TextEdit" type="TextEdit" parent="Open Screen/Credits" unique_id=2122947298]
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
 theme_override_fonts/font = ExtResource("3_mqc7n")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_6ub22")
-text = "Credits:
+text = "dino-mito - Input/logic/physics
 
-dino-mito - 
+Fyre63 - Interface/menu layout
 
-Fyre63 - 
+pugyr - Art
 
-*placeholder - 
-
-verazity - "
+verazity - Audio/Attacks"
 editable = false
 wrap_mode = 1
 
