@@ -2,8 +2,14 @@ extends Sprite2D
 
 var attackTimer : float = 3 # seconds until first attack
 var airborn = false
+var lastAttack = ""
+var flapTimer : float = 0
+var flapSide = 1
+var tailTimer : float = 0
+var tailSide = 1
+var tailTween
 
-# Called when the node enters the scene tree for the first time.
+#node scene tree once
 func _ready() -> void:
 	Global.phaseTimer = 0
 	Global.bossPhase = 0
@@ -12,12 +18,13 @@ func _ready() -> void:
 	
 	#Global.forceAttack = "attack6_3" #REMOVE THIS IS FOR DEBUG AND TESTING
 	Global.bossPhase = 0
+	Global.heals = 5
 	
 	position.y = - 500
 	$AnimationPlayer.play("return")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+#every frame
 func _process(delta: float) -> void:
 	Global.phaseTimer -= delta
 	attackTimer -= delta
@@ -26,13 +33,34 @@ func _process(delta: float) -> void:
 	if Global.playerHealth <= 0:
 		$"../gameOverScreen".show()
 
-	if Global.keyboardPlayerHurt==false:
-		if $Area2D.overlaps_body($"../Player") or $Area2D.overlaps_body($"../MousePlayer"): 
+	if Input.is_action_just_pressed("heal") and Engine.time_scale > 0 and Global.heals > 0 and Global.playerHealth > 0 and Global.playerHealth < 20:
+		Global.playerHealth = min(Global.playerHealth + 5, 20)
+		Global.heals -= 1
+	$"../healBox/healCount".text = str(Global.heals)
+
+	if Global.keyboardPlayerHurt==false and Global.mousePlayerHurt==false:
+		if $Area2D.overlaps_body($"../Player"): 
 			Global.playerHealth -= 0.5
 			Global.keyboardPlayerHurt = true
 			$"../damageSoundPlayer".play()
+		elif $Area2D.overlaps_body($"../MousePlayer"):
+			Global.playerHealth -= 0.5
+			Global.mousePlayerHurt = true
+			$"../damageSoundPlayer".play()
 		
-	
+	if not $AnimationPlayer.is_playing():
+		var target = $"../Player"
+		if Global.mousePlayerActive and int(Time.get_ticks_msec() / 4000.0) % 2 == 1:
+			target = $"../MousePlayer"
+		if target:
+			var angle_diff = wrapf((target.global_position - $head.global_position).angle() - PI / 2.0, -PI, PI)
+			var goal = clamp(angle_diff, -deg_to_rad(15), deg_to_rad(15))
+			var old_head = $head.rotation
+			$head.rotation = lerp_angle($head.rotation, goal, delta * 2.0)
+			var moved = $head.rotation - old_head
+			$wingL.rotation += moved
+			$wingL2.rotation += moved
+			
 	if $"../healthBar/healthBarHealth".scale.x != Global.playerHealth / 10.0: #replace 10 with max player health pls
 		get_tree().create_tween().tween_property($"../healthBar/healthBarHealth", "scale:x", Global.playerHealth/20.0,.2)
 	if Global.phaseTimer <= 0:
@@ -43,6 +71,9 @@ func _process(delta: float) -> void:
 			Global.phaseTimer = 60
 		else:
 			Global.phaseTimer = 40
+	
+	if Global.bossPhase == 12 and Global.playerHealth > 0:
+		$"../winScreen".show()
 
 	if Global.bossPhase == 2:
 		Global.forceAttack = "" # should let boss start doing random attacks once phase 2 starts
@@ -53,7 +84,7 @@ func _process(delta: float) -> void:
 	if Global.bossPhase == 6 and airborn == true:
 		$AnimationPlayer.play("return")
 		airborn = false
-	if Global.bossPhase == 7 and Global.mousePlayerActive == false:	
+	if Global.bossPhase == 7 and Global.mousePlayerActive == false and Engine.time_scale > 0:	
 		Global.mousePlayerActive = true
 		 
 	
@@ -68,25 +99,60 @@ func _process(delta: float) -> void:
 			Global.forceAttack = "attack1_1" # covers first 10 seconds
 			#call("attack1_" + str(randi_range(1,1)) ) # set second number to how many attacks are in a phase
 		elif Global.bossPhase == 2:
-			call("attack2_" + str(randi_range(1,4)) )
+			randomAttack(["attack2_1", "attack2_2", "attack2_3", "attack2_4"])
 		elif Global.bossPhase == 3:
-			call("attack3_" + str(randi_range(1,3)) )
+			randomAttack(["attack3_1", "attack3_2", "attack3_3", "attack2_1"])
 		elif Global.bossPhase == 4:
-			call("attack4_" + str(randi_range(1,2)) )
+			randomAttack(["attack4_1", "attack4_2"])
 		elif Global.bossPhase == 5:
-			call("attack5_" + str(randi_range(1,3)) )
+			randomAttack(["attack5_1", "attack5_2", "attack5_3"])
 		elif Global.bossPhase == 6:
-			call("attack6_" + str(randi_range(1,3)) )
+			randomAttack(["attack6_1", "attack6_2", "attack6_3", "attack2_3"])
 		elif Global.bossPhase == 7:
-			call("attack7_" + str(randi_range(1,3)) )
+			randomAttack(["attack7_1", "attack7_2", "attack7_3", "attack3_3"])
 		elif Global.bossPhase == 8:
-			call("attack8_" + str(randi_range(1,3)) )
+			randomAttack(["attack8_1", "attack8_2", "attack8_3", "attack2_4", "attack2_3"])
 		elif Global.bossPhase == 9:
-			call("attack9_" + str(randi_range(1,3)) )
+			randomAttack(["attack9_1", "attack9_2", "attack9_3", "attack3_2", "attack3_3"])
 		elif Global.bossPhase == 10:
-			call("attack10_" + str(randi_range(1,3)) )
+			randomAttack(["attack10_1", "attack10_2", "attack10_3", "attack2_3", "attack3_3"])
 		elif Global.bossPhase == 11:
-			call("attack11_" + str(randi_range(1,3)) )
+			randomAttack(["attack11_1", "attack11_2", "attack11_3", "attack3_3"])
+
+	if (Global.bossPhase == 2 or Global.bossPhase == 3 or Global.bossPhase >= 6) and $AnimationPlayer.is_playing() == false and position.distance_to(Vector2(394,135)) > 50:
+		$AnimationPlayer.play("return")
+	
+	flapTimer -= delta
+	if flapTimer <= 0:
+		var flapTime = .6
+		var flapAngle = .08
+		if $AnimationPlayer.is_playing() or Global.windPushSpeed > 0:
+			flapTime = .15
+			flapAngle = .3
+		flapTimer = flapTime
+		flapSide *= -1
+		get_tree().create_tween().tween_property($wingL,"rotation",flapAngle * flapSide, flapTime)
+		get_tree().create_tween().tween_property($wingL2,"rotation",-flapAngle * flapSide, flapTime)
+	
+	tailTimer -= delta
+	if $AnimationPlayer.current_animation == "tailStab":
+		if tailTween:
+			tailTween.kill()
+			tailTween = null
+		tailTimer = 0.05
+	else:
+		tailTimer -= delta
+		$tail1.rotation = move_toward($tail1.rotation, 0.27 + tailSide * 0.04, delta * 0.12)
+		$tail1/tail2.rotation = move_toward($tail1/tail2.rotation, tailSide * 0.04, delta * 0.12)
+		$tail1/tail2/tail3.rotation = move_toward($tail1/tail2/tail3.rotation, tailSide * 0.03, delta * 0.12)
+		if is_equal_approx($tail1.rotation, 0.27 + tailSide * 0.04) or tailTimer <= 0:
+			tailSide *= -1
+			tailTimer = 2.0
+
+func randomAttack(choices):
+	choices.erase(lastAttack)
+	lastAttack = choices.pick_random()
+	call(lastAttack)
 
 func warn( pos = Vector2(0,0) ):
 	$"../warning".position = pos
@@ -98,9 +164,11 @@ func warn( pos = Vector2(0,0) ):
 	$"../warning".hide()
 	
 	
-func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, damage=1):
+func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx = 0, moveSpeedy = 4, _damage=1):
 	var tempAttack = $"../fireball".duplicate()
 	tempAttack.position = startPos
+	moveSpeedx *= 1 + Global.bossPhase * .03
+	moveSpeedy *= 1 + Global.bossPhase * .03
 	$"..".add_child(tempAttack)
 	while tempAttack.position.y < 700:
 		await get_tree().create_timer(.01).timeout
@@ -123,12 +191,14 @@ func spawn_fireball(startPos = $mouthAttackLocation.global_position, moveSpeedx 
 	tempAttack.queue_free()
 	return
 	
-func spawn_steam(startPos = $steamVentLocation1.global_position, moveSpeedx = 5, moveSpeedy = 0, damage=1, size=1):
+func spawn_steam(startPos = $steamVentLocation1.global_position, moveSpeedx = 5, moveSpeedy = 0, _damage=1, size=1.0):
 	var tempAttack = $"../steam".duplicate()
 	tempAttack.position = startPos
 	tempAttack.scale = Vector2(size,size)
+	moveSpeedx *= 1 + Global.bossPhase * .03
+	moveSpeedy *= 1 + Global.bossPhase * .03
 	$"..".add_child(tempAttack)
-	while tempAttack.position.y < 700 and tempAttack.position.x < 1000 and tempAttack.position.x > -100:
+	while tempAttack.position.y < 700 and tempAttack.position.x < 1000 and tempAttack.position.x > -100 and tempAttack.position.y > -100:
 		await get_tree().create_timer(.01).timeout
 		#print(tempAttack.position)
 		tempAttack.position.y += moveSpeedy
@@ -149,7 +219,7 @@ func spawn_steam(startPos = $steamVentLocation1.global_position, moveSpeedx = 5,
 	tempAttack.queue_free()
 	return
 
-func spawn_acid(startPos = $tail1/tail2/tail3/tailTipLocation.global_position, damage=1, size=2, time=2):
+func spawn_acid(startPos = $tail1/tail2/tail3/tailTipLocation.global_position, _damage=1, size=2, _time=2):
 	var tempAttack = $"../acid".duplicate()
 	tempAttack.position = startPos
 	tempAttack.scale = Vector2(.1,.1)
@@ -175,12 +245,12 @@ func spawn_acid(startPos = $tail1/tail2/tail3/tailTipLocation.global_position, d
 	return
 
 func windPush(windSpeed = 400, time=6):
-	get_tree().create_tween().tween_property(Global, "windPushSpeed", windSpeed, time/4)
-	$"../attackSoundPlayer".volume_db = 7
+	create_tween().tween_property(Global, "windPushSpeed", windSpeed, time/4.0)
+	$"../attackSoundPlayer".volume_db = 11
 	$"../attackSoundPlayer".stream = load("res://audio/sound effects/wind.mp3")
 	$"../attackSoundPlayer".play()
 	await get_tree().create_timer(time).timeout
-	get_tree().create_tween().tween_property(Global, "windPushSpeed", 0, time/4)
+	get_tree().create_tween().tween_property(Global, "windPushSpeed", 0, time/4.0)
 	$"../attackSoundPlayer".stop()
 	$"../attackSoundPlayer".volume_db = 0
 	#Global.forceAttack = "attack1_2"
@@ -196,7 +266,7 @@ func attack1_1():
 	Global.forceAttack = "attack1_2"
 	
 func attack1_2():
-	attackTimer = 5
+	attackTimer = 4
 	windPush(400, 3)
 	Global.forceAttack = "attack1_3"
 	
@@ -306,7 +376,7 @@ func attack2_2(): #
 	#Global.forceAttack = "attack1_4"
 	
 func attack2_3():
-	attackTimer = 12
+	attackTimer = 10
 	get_tree().create_tween().tween_property($head,"rotation",0.35, .15)
 	for i in range(50):
 		await get_tree().create_timer(.04).timeout
@@ -324,6 +394,7 @@ func attack2_3():
 	#Global.forceAttack = "attack1_2"
 	
 func attack2_4():
+	attackTimer = 16.8
 	#await get_tree().create_timer(2).timeout
 	for i in range(25):
 		await get_tree().create_timer(.025).timeout
@@ -333,7 +404,6 @@ func attack2_4():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(1.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 15
 	for i in range(50):
 		await get_tree().create_timer(.1).timeout
 		spawn_steam(Vector2(0, randi_range(25,625)), randi_range(2,3), 0, 1)
@@ -344,6 +414,7 @@ func attack2_4():
 	await get_tree().create_timer(1.3).timeout
 	
 func attack3_1():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -353,7 +424,6 @@ func attack3_1():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(1.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -385,7 +455,7 @@ func attack3_3():
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-1.1,6.6), randf_range(2.2,5.5), 1)
 
 func attack4_1(): #
-	attackTimer = 12
+	attackTimer = 10
 	var variation = randi_range(1,3)
 	position.y = -900
 	if variation == 1:
@@ -459,7 +529,7 @@ func attack4_2():
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-2,2), randf_range(2,5), 1)
 
 func attack5_1(): #
-	attackTimer = 12
+	attackTimer = 4
 	var variation = randi_range(1,3)
 	position.y = -900
 	if variation == 1:
@@ -518,6 +588,7 @@ func attack6_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack6_3():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -527,7 +598,6 @@ func attack6_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -556,6 +626,7 @@ func attack7_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack7_3():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -565,7 +636,6 @@ func attack7_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -594,6 +664,7 @@ func attack8_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack8_3():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -603,7 +674,6 @@ func attack8_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -632,6 +702,7 @@ func attack9_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack9_3():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -641,7 +712,6 @@ func attack9_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -670,6 +740,7 @@ func attack10_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack10_3():
+	attackTimer = 11.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -679,7 +750,6 @@ func attack10_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 9
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)
@@ -708,6 +778,7 @@ func attack11_2(): #
 		spawn_fireball($head/mouthAttackLocation.global_position, randf_range(-6,6), randf_range(4,10), 1)
 
 func attack11_3():
+	attackTimer = 7.3
 	#await get_tree().create_timer(2).timeout
 	for i in range(40):
 		await get_tree().create_timer(.025).timeout
@@ -717,7 +788,6 @@ func attack11_3():
 		spawn_steam($head/steamVentLocation2.global_position, randf_range(2.5,-.5), -4, 1, .6)
 	await get_tree().create_timer(1).timeout
 	
-	attackTimer = 5
 	for i in range(50):
 		await get_tree().create_timer(.2).timeout
 		spawn_steam(Vector2(750, randi_range(25,625)), randi_range(-2,-3), 0, 1)

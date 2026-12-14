@@ -7,19 +7,22 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if visible == true:
 		Engine.time_scale = 0
+		Global.mousePlayerActive = false
 		$"../musicPlayer".stop()
+		$"../attackSoundPlayer".stop()
 
 
 func _on_back_to_title_pressed() -> void:
 	Global.forceAttack = ""
+	Engine.time_scale = 1
 	Global.titleScreenActive = true
 	Global.phaseTimer = 0
 	Global.bossPhase = 0
 	Global.windPushSpeed = 0
-	Global.playerHealth = 10
+	Global.playerHealth = 20
 	Global.mousePlayerHurt = false
 	Global.keyboardPlayerHurt = false
 	Global.mousePlayerActive = false
