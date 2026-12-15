@@ -53,12 +53,13 @@ func _process(delta: float) -> void:
 		if Global.mousePlayerActive and int(Time.get_ticks_msec() / 4000.0) % 2 == 1:
 			target = $"../MousePlayer"
 		if target:
-			var ang = (target.global_position - $head.global_position).angle() - PI / 2
-			ang = clamp(ang, -0.26, 0.26) #same as 15,-15
-			var step = (ang - $head.rotation) * delta * 2
-			$head.rotation += step
-			$wingL.rotation += step
-			$wingL2.rotation += step
+			var angle_diff = wrapf((target.global_position - $head.global_position).angle() - PI / 2.0, -PI, PI)
+			var goal = clamp(angle_diff, -deg_to_rad(15), deg_to_rad(15))
+			var old_head = $head.rotation
+			$head.rotation = lerp_angle($head.rotation, goal, delta * 2.0)
+			var moved = $head.rotation - old_head
+			$wingL.rotation += moved
+			$wingL2.rotation += moved
 			
 	if $"../healthBar/healthBarHealth".scale.x != Global.playerHealth / 10.0: #replace 10 with max player health pls
 		get_tree().create_tween().tween_property($"../healthBar/healthBarHealth", "scale:x", Global.playerHealth/20.0,.2)
@@ -140,12 +141,13 @@ func _process(delta: float) -> void:
 			tailTween = null
 		tailTimer = 0.05
 	else:
-		if tailTimer <= 0:
+		tailTimer -= delta
+		$tail1.rotation = move_toward($tail1.rotation, 0.27 + tailSide * 0.04, delta * 0.12)
+		$tail1/tail2.rotation = move_toward($tail1/tail2.rotation, tailSide * 0.04, delta * 0.12)
+		$tail1/tail2/tail3.rotation = move_toward($tail1/tail2/tail3.rotation, tailSide * 0.03, delta * 0.12)
+		if is_equal_approx($tail1.rotation, 0.27 + tailSide * 0.04) or tailTimer <= 0:
 			tailSide *= -1
-			tailTimer = 2
-		$tail1.rotation = lerp($tail1.rotation, 0.27 + tailSide * 0.04, delta * 2)
-		$tail1/tail2.rotation = lerp($tail1/tail2.rotation, tailSide * 0.04, delta * 2)
-		$tail1/tail2/tail3.rotation = lerp($tail1/tail2/tail3.rotation, tailSide * 0.03, delta * 2)
+			tailTimer = 2.0
 
 func randomAttack(choices):
 	choices.erase(lastAttack)
