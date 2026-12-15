@@ -8,24 +8,22 @@ func _ready() -> void:
 	$"Open Screen/Volume Bar".value = Global.globalVolume
 	vol_text.text = str(roundi(Global.globalVolume*100)) + "%"
 
-func _process(_delta):
+func _process(delta):
 	if Input.is_action_just_pressed("pause"):
 		pauseMenu()
 		
 func pauseMenu():
-	if Global.titleScreenActive == false and $"../gameOverScreen".visible == false and $"../winScreen".visible == false:
+	if Global.titleScreenActive == false:
 		if paused:
-			Global.mousePlayerActive = Global.bossPhase >= 7
+			Global.mousePlayerActive = true
 			pause_menu.hide()
 			Engine.time_scale = 1
 			$"../musicPlayer".stream_paused = false
-			$"../attackSoundPlayer".stream_paused = false
 		else:
 			Global.mousePlayerActive = false
 			pause_menu.show()
 			Engine.time_scale = 0
 			$"../musicPlayer".stream_paused = true
-			$"../attackSoundPlayer".stream_paused = true
 	
 		paused = !paused
 
@@ -37,13 +35,11 @@ func _on_volume_bar_value_changed(value: float) -> void:
 	
 
 func _on_back_to_title_pressed() -> void:
-	Engine.time_scale = 1
-	Global.forceAttack = ""
 	Global.titleScreenActive = true
 	Global.phaseTimer = 0
 	Global.bossPhase = 0
 	Global.windPushSpeed = 0
-	Global.playerHealth = 20
+	Global.playerHealth = 10
 	Global.mousePlayerHurt = false
 	Global.keyboardPlayerHurt = false
 	Global.mousePlayerActive = false
